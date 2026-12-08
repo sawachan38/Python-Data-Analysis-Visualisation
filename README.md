@@ -1,16 +1,12 @@
 # Genetic Variant Annotation Analysis with Python
 
 ## 1. Project Overview
-With a provided genetic data 
-For security concerns, the provided gzipped file ('human_genetic_annotations.txt.gzip'), which contains the annotations of genetic variants observed in thousands of participants in an large biobank, is not included in this repository. 
-The three columns are;
+With a provided plain text file, which contains data on the annotations of genetic variants observed in thousands of participants in an large biobank, as a table with three columns of;
 1) variant identifier (For example, 1:2:A:C represents a variant which lies on the first chromosome at position 2, with a change of allele A to a C.)
 2) the unit to which this variant belongs
 3) an annotation
-The analysis includes:
-- data cleaning and quality control
-- analysis of annotation distributions across chromosomes
-- aggregation of multiple annotations for each variant-unit combination
+I conducted data analysis using Python by identifying annotation distributions across chromosomes.
+Overall, this project demonstrates the use of data cleaning, data manipulation, data visualisation with Pandas and Matplotlib.
 
 ## 2. Objectives
 This analysis aims to visualise and investigate the distributions of each annotation across chromosome positions, seeking for possible patterns, by cleaning and preprocessing the genetic data.
@@ -19,7 +15,7 @@ This analysis aims to visualise and investigate the distributions of each annota
 The methods of the analysis are broken down into the following three steps, which correspond to *Task1-3* in *Codes.ipynb* file. 
 * Step1: Loaded the data into a Pandas DataFrame and preprocessed it, handling missing values.
 * Step2: Created a function of the position on a chromosome to plot the distribution of each type of annotation as a kde plot, which expects a pandas DataFrame and chromosome number as inputs, with one plot corresponding to one chromosome. Then called the function for chromosome 1 and 2. Used Numpy for handling arrays and Matplotlib and Seaborn for plotting.
-* Step3(extra): This is an optional extra step to further clean the data, while not having to do with the essence of this analysis. Manipulated the data into a new DataFrame where each variant has a ‘unique’ annotation within each unit.
+* Step3(extra): This is an optional extra step to further clean the data by aggregating multiple annotations into each variant-unit combination, while not having to do with the essence of this analysis.
 
 ## 4. Results 
 Below are the distributions of each annotation across chromosome positions as kde plots for chromosome 1 and chromosome2, gained by passing the dataframe created in Task1 and each chromosome number in to the function created in Task2.
@@ -44,6 +40,7 @@ Based on the distributions of annotations across the two chromosomess, a few cle
 * For each of the two chromosomes, ranking the minor annotations based on their peak densities from the highest to lowest, the hierarchy of the top three annotations (upstream_jarvis_over_0.99, missense_cadd_less_25, synonymous) and the bottom two (intron_splice_AI_050_donor_gain/loss) could be considered as consistent beyond chromosomes, although this needs to be verified by the results of the other chromosomes.
 ## 6. Main File
 #### 6-1. Genetic_Annotation_Codes.ipynb
-Note that the codes are runnable on jupyter lab only if you have access to the provided data (human_genetic_annotations.txt.gzip) on private linux server.
+This file contains the actual Python codes used for the entire process of analysis and data cleaning.
+Note that the codes are runnable on jupyter lab only if you have access to the provided data (human_genetic_annotations.txt.gzip) on private linux server, which, for security concerns, is not included in this repository. 
 
 
