@@ -43,7 +43,7 @@ Based on the distributions of annotations across the two chromosomess, a few cle
 #### 5-3. A possibly consistent hierarchy for the minor annotations
 * For each of the two chromosomes, ranking the minor annotations based on their peak densities from the highest to lowest, the hierarchy of the top three annotations (upstream_jarvis_over_0.99, missense_cadd_less_25, synonymous) and the bottom two (intron_splice_AI_050_donor_gain/loss) could be considered as consistent beyond chromosomes, although this needs to be verified by the results of the other chromosomes.
 ## 6. Main File
-### Codes.ipynb
+### Genetic_Annotation_Codes.ipynb
 Note that the codes are runnable on jupyter lab only if you have access to the provided data (human_genetic_annotations.txt.gzip) on private linux server.
 
 
